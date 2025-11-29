@@ -1,9 +1,43 @@
-version: '2'
+version: '3.8'
+
 services:
   php:
-    image: yiisoftware/yii2-php:7.4-apache
+    image: yiisoftware/yii2-php:8.3-apache
+    container_name: book_catalog_php
     volumes:
       - ~/.composer-docker/cache:/root/.composer/cache:delegated
       - ./:/app:delegated
     ports:
       - '8000:80'
+    environment:
+      - PHP_ENABLE_XDEBUG=0
+    depends_on:
+      - mysql
+    networks:
+      - book_catalog_network
+
+  mysql:
+    image: mysql:8.0
+    container_name: book_catalog_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: book_catalog
+      MYSQL_USER: book_user
+      MYSQL_PASSWORD: book_password
+    ports:
+      - '3306:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d
+    networks:
+      - book_catalog_network
+    command: --default-authentication-plugin=mysql_native_password
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  book_catalog_network:
+    driver: bridge
