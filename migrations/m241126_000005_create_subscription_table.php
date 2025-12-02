@@ -44,8 +44,8 @@ class m241126_000005_create_subscription_table extends Migration
      */
     public function safeDown(): void
     {
-        $this->dropIndex('idx-subscription-unique', '{{%subscription}}');
         $this->dropForeignKey('fk-subscription-author_id', '{{%subscription}}');
+        $this->dropIndex('idx-subscription-unique', '{{%subscription}}');
         $this->dropTable('{{%subscription}}');
     }
 }

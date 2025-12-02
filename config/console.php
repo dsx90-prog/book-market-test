@@ -6,7 +6,7 @@ $db = require __DIR__ . '/db.php';
 $config = [
     'id' => 'basic-console',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log'],
+    'bootstrap' => ['log', 'queue'], // Добавляем 'queue' сюда
     'controllerNamespace' => 'app\commands',
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
@@ -26,15 +26,31 @@ $config = [
             ],
         ],
         'db' => $db,
-    ],
-    'params' => $params,
-    /*
-    'controllerMap' => [
-        'fixture' => [ // Fixture generation command line.
-            'class' => 'yii\faker\FixtureController',
+        'mutex' => [
+            'class' => 'yii\mutex\MysqlMutex',
+            'db' => 'db',
+        ],
+        'queue' => [
+            'class' => 'yii\queue\db\Queue',
+            'db' => 'db',
+            'tableName' => '{{%queue}}',
+            'channel' => 'default',
+            'as log' => 'yii\queue\LogBehavior',
         ],
     ],
-    */
+    'params' => $params,
+    'controllerMap' => [
+        'fixture' => [
+            'class' => 'yii\faker\FixtureController',
+        ],
+        'migrate' => [
+            'class' => 'yii\console\controllers\MigrateController',
+            'migrationNamespaces' => [
+                'yii\queue\db\migrations',
+            ],
+        ],
+        'queue' => 'yii\queue\console\Queue', // Упрощаем до строки
+    ],
 ];
 
 if (YII_ENV_DEV) {

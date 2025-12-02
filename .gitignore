@@ -21,6 +21,14 @@ Thumbs.db
 # composer itself is not needed
 composer.phar
 
+# Environment files
+.env
+.env.local
+
+# Uploads
+/web/uploads/*
+!/web/uploads/.gitkeep
+
 # Mac DS_Store Files
 .DS_Store
 

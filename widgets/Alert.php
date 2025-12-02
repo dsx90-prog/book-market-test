@@ -48,7 +48,7 @@ class Alert extends \yii\bootstrap5\Widget
     /**
      * {@inheritdoc}
      */
-    public function run()
+    public function run(): ?string
     {
         $session = Yii::$app->session;
         $appendClass = isset($this->options['class']) ? ' ' . $this->options['class'] : '';
@@ -69,5 +69,6 @@ class Alert extends \yii\bootstrap5\Widget
 
             $session->removeFlash($type);
         }
+        return null;
     }
 }

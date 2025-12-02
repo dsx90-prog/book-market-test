@@ -53,9 +53,9 @@ class m241126_000004_create_book_author_table extends Migration
      */
     public function safeDown(): void
     {
-        $this->dropIndex('idx-book_author-unique', '{{%book_author}}');
         $this->dropForeignKey('fk-book_author-author_id', '{{%book_author}}');
         $this->dropForeignKey('fk-book_author-book_id', '{{%book_author}}');
+        $this->dropIndex('idx-book_author-unique', '{{%book_author}}');
         $this->dropTable('{{%book_author}}');
     }
 }
